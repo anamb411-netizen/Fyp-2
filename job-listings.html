@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Listings / Recommendations</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:#f2f5fb;
+    }
+
+    /* Header */
+    header{
+      background:#067060;
+      padding:15px 30px;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    header a{
+      color:white;
+      text-decoration:none;
+      margin-right:15px;
+      font-weight:bold;
+    }
+
+    /* Page Container */
+    .container{
+      max-width:1100px;
+      margin:30px auto;
+      padding:0 20px;
+    }
+
+    h2{
+      margin-bottom:20px;
+    }
+
+    /* Filter Bar */
+    .filters{
+      background:white;
+      padding:15px;
+      border-radius:12px;
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+    }
+    .filters select,.filters input{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      flex:1;
+    }
+
+    /* Job Card */
+    .job-card{
+      background:white;
+      border-radius:14px;
+      padding:20px;
+      margin-bottom:15px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .job-left{
+      display:flex;
+      gap:15px;
+      align-items:center;
+    }
+
+    .icon{
+      width:45px;
+      height:45px;
+      border-radius:10px;
+      background:#e0e7ff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:bold;
+      color:#0a5928;
+    }
+
+    .job-info h4{
+      margin:0;
+    }
+    .job-info p{
+      margin:4px 0;
+      color:#6b7280;
+      font-size:14px;
+    }
+
+    .job-right{
+      text-align:right;
+    }
+
+    .job-right span{
+      display:block;
+      font-size:13px;
+      color:#6b7280;
+      margin-bottom:6px;
+    }
+
+    button{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:8px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a href="candidate-dashboard.html">Dashboard</a>
+    <a href="job-listings.html">Jobs</a>
+    <a href="resume-upload.html">Upload Resume</a>
+  </div>
+  <a href="index.html">Logout</a>
+</header>
+
+<div class="container">
+  <h2>Job Listings / Recommendations</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <input type="text" placeholder="Search job title">
+    <select>
+      <option>Location</option>
+      <option>Remote</option>
+      <option>Onsite</option>
+    </select>
+    <select>
+      <option>Experience</option>
+      <option>Junior</option>
+      <option>Mid</option>
+      <option>Senior</option>
+    </select>
+  </div>
+
+  <!-- Job Card 1 -->
+  <div class="job-card">
+    <div class="job-left">
+      <div class="icon">SE</div>
+      <div class="job-info">
+        <h4>Software Engineer</h4>
+        <p>Google · Full Time</p>
+        <p>Karachi · PKR 150k – 250k</p>
+      </div>
+    </div>
+    <div class="job-right">
+      <span>Recommended</span>
+      <button>Apply Now</button>
+    </div>
+  </div>
+
+  <!-- Job Card 2 -->
+  <div class="job-card">
+    <div class="job-left">
+      <div class="icon">DA</div>
+      <div class="job-info">
+        <h4>Data Analyst</h4>
+        <p>Amazon · Full Time</p>
+        <p>Lahore · PKR 130k – 200k</p>
+      </div>
+    </div>
+    <div class="job-right">
+      <span>New</span>
+      <button>Apply Now</button>
+    </div>
+  </div>
+
+  <!-- Job Card 3 -->
+  <div class="job-card">
+    <div class="job-left">
+      <div class="icon">PM</div>
+      <div class="job-info">
+        <h4>Project Manager</h4>
+        <p>Systems Ltd · Contract</p>
+        <p>Islamabad · PKR 180k – 300k</p>
+      </div>
+    </div>
+    <div class="job-right">
+      <span>Closing Soon</span>
+      <button>Apply Now</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobify Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+  body { min-height: 100vh; background-color: #f3f2ef; display: flex; flex-direction: column; align-items: center; }
+
+  /* HEADER */
+  header { width: 100%; background: white; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 40px; }
+  header h1 { font-size: 28px; color: #0077b5; }
+  header img { width: 50px; height: 50px; object-fit: contain; }
+
+  /* CONTAINER */
+  .container { display: flex; width: 80%; max-width: 900px; min-height: 500px; box-shadow: 0 4px 25px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; background: white; }
+  
+  .left-panel { flex: 1; background: #1a4b40; color: white; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+  .left-panel h2 { font-size: 32px; margin-bottom: 20px; }
+  .left-panel p { font-size: 18px; line-height: 1.5; }
+
+  .right-panel { flex: 1; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+  .right-panel h2 { text-align: center; margin-bottom: 20px; color: #333; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; margin-bottom: 6px; font-weight: 500; }
+  .form-group input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 14px; }
+  .form-group input:focus { border-color: #ff6600; }
+  .login-btn { width: 100%; padding: 12px; background-color: #ff6600; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: 0.3s; }
+  .login-btn:hover { background-color: #e65c00; }
+  .google-btn { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; cursor: pointer; background: white; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; transition: 0.3s; }
+  .google-btn:hover { background-color: #f3f3f3; }
+  .google-btn img { width: 20px; height: 20px; }
+  .error { color: red; font-size: 13px; margin-top: 5px; }
+  .signup-text { text-align: center; margin-top: 20px; font-size: 14px; }
+  .signup-text a { color: #ff6600; text-decoration: none; font-weight: 500; cursor: pointer; }
+  .signup-text a:hover { text-decoration: underline; }
+
+  #signupModal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 100; }
+  #signupModal .modal-content { background: white; padding: 30px; border-radius: 10px; width: 300px; position: relative; display: flex; flex-direction: column; }
+  #signupModal input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; }
+  #signupModal button { width: 100%; padding: 12px; background: #ff6600; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  #signupModal button:hover { background: #e65c00; }
+  #closeModal { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 20px; }
+
+  @media (max-width: 768px) {
+    .container { flex-direction: column; min-height: auto; }
+    .left-panel, .right-panel { flex: none; padding: 30px; }
+    header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>Jobify</h1>
+  
+</header>
+
+<div class="container">
+  <div class="left-panel">
+    <h2>Welcome!</h2>
+    <p>Connect with professionals, find your dream job, and grow your career. Sign in or join today!</p>
+  </div>
+
+  <div class="right-panel">
+    <h2>Sign In</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <div class="error" id="emailError"></div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+        <div class="error" id="passwordError"></div>
+      </div>
+      <button type="submit" class="login-btn">Sign In</button>
+    </form>
+
+    <button class="google-btn" id="googleLogin">
+      <img src="https://www.freepnglogos.com/uploads/google-logo-png/google-logo-png-google-icon-logo-png-transparent-svg-vector-bie-supply-14.png" alt="Google Logo">
+      Continue with Google
+    </button>
+
+    <div class="signup-text">
+      New to Jobify? <a id="signupLink">Sign Up</a>
+    </div>
+  </div>
+</div>
+
+<!-- SIGN UP MODAL -->
+<div id="signupModal">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <h2>Sign Up</h2>
+    <input type="text" placeholder="Full Name" id="signupName">
+    <input type="email" placeholder="Email" id="signupEmail">
+    <input type="password" placeholder="Password" id="signupPassword">
+    <button id="signupBtn">Sign Up</button>
+  </div>
+</div>
+
+<script>
+  // LOGIN FORM
+  const loginForm = document.getElementById('loginForm');
+  const emailError = document.getElementById('emailError');
+  const passwordError = document.getElementById('passwordError');
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+    let valid = true;
+
+    if(!emailPattern.test(email)){ emailError.textContent = "Please enter a valid email"; valid=false; } 
+    else { emailError.textContent = ""; }
+    if(!passwordPattern.test(password)){ passwordError.textContent = "Password must be 8+ chars, include letters, numbers & special char"; valid=false; }
+    else { passwordError.textContent = ""; }
+
+    if(valid){
+      localStorage.setItem("jobifyEmail", email);
+      window.location.href = "index.html";
+    }
+  });
+
+  // GOOGLE LOGIN
+  const googleLogin = document.getElementById('googleLogin');
+  googleLogin.addEventListener('click', () => {
+    localStorage.setItem("jobifyEmail", "googleuser@example.com");
+    window.location.href = "index.html";
+  });
+
+  // SIGN UP MODAL
+  const signupLink = document.getElementById('signupLink');
+  const signupModal = document.getElementById('signupModal');
+  const closeModal = document.getElementById('closeModal');
+  const signupBtn = document.getElementById('signupBtn');
+
+  signupLink.addEventListener('click', () => signupModal.style.display = 'flex');
+  closeModal.addEventListener('click', () => signupModal.style.display = 'none');
+  window.addEventListener('click', (e) => { if(e.target==signupModal) signupModal.style.display='none'; });
+
+  signupBtn.addEventListener('click', () => {
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+    if(name && email && password){
+      localStorage.setItem("jobifyEmail", email);
+      alert(`Sign Up Successful!\nName: ${name}\nEmail: ${email}`);
+      signupModal.style.display='none';
+      window.location.href="index.html";
+    } else { alert("Please fill all fields"); }
+  });
+</script>
+</body>
+</html>

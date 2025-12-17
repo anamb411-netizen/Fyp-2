@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resume Upload</title>
+<style>
+  body{margin:0;font-family:Arial;background:#f2f5fb;}
+  header{
+    background:#064031;color:white;
+    padding:15px 30px;
+    display:flex;justify-content:space-between;
+  }
+  header a{color:white;text-decoration:none;margin-right:15px;font-weight:bold;}
+  .container{max-width:900px;margin:40px auto;padding:20px;}
+  .card{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+  }
+  .upload-box{
+    border:2px dashed #2563eb;
+    padding:40px;
+    border-radius:14px;
+    text-align:center;
+    color:#083922;
+    margin-bottom:30px;
+  }
+  input[type=file]{display:none;}
+  label{
+    background:#047975;color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+  table{width:100%;border-collapse:collapse;}
+  td{
+    padding:10px;border-bottom:1px solid #e5e7eb;
+  }
+  button{
+    margin-top:20px;
+    background:#2563eb;color:white;
+    border:none;padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <a href="candidate-dashboard.html">Dashboard</a>
+    <a href="job-listings.html">Jobs</a>
+    <a href="skill-test.html">Skill Test</a>
+  </div>
+  <a href="index.html">Logout</a>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Upload Your Resume</h2>
+    <p>AI will automatically parse your resume</p>
+
+    <div class="upload-box">
+      <p>Drag & Drop your resume here</p>
+      <p>OR</p>
+      <label for="resume">Browse File</label>
+      <input type="file" id="resume">
+    </div>
+
+    <h3>Parsed Information (Preview)</h3>
+    <table>
+      <tr><td><b>Name</b></td><td>John Doe</td></tr>
+      <tr><td><b>Email</b></td><td>john@email.com</td></tr>
+      <tr><td><b>Experience</b></td><td>3 Years</td></tr>
+      <tr><td><b>Skills</b></td><td>JavaScript, React, SQL</td></tr>
+    </table>
+
+    <button onclick="location.href='skill-test.html'">Proceed to Skill Test</button>
+  </div>
+</div>
+
+</body>
+</html>

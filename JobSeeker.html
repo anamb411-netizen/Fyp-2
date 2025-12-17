@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Seeker Profile</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f9f9fb;
+  color: #333;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 10px 40px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  margin: 0 15px;
+  font-size: 14px;
+}
+.navbar .profile-img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+/* MAIN CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+  flex: 1;
+  min-width: 250px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.profile-img-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display:block;
+  margin: 0 auto 15px;
+  border: 2px solid #f36f45;
+}
+
+.profile-name {
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.profile-role {
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.btn-orange {
+  display: block;
+  width: 100%;
+  background: #f36f45;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.btn-outline {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: #f36f45;
+  border: 1px solid #f36f45;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Profile Completion */
+.progress-container {
+  background: #eee;
+  border-radius: 6px;
+  height: 12px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #f36f45;
+  width: 85%;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #555;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* RIGHT CONTENT */
+.content {
+  flex: 3;
+  min-width: 700px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+.tabs button {
+  background: none;
+  border: none;
+  padding: 10px 0;
+  font-weight: 500;
+  cursor: pointer;
+  color: #555;
+  font-size: 14px;
+  position: relative;
+}
+.tabs button.active {
+  color: #f36f45;
+}
+.tabs button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #f36f45;
+  border-radius: 2px;
+}
+
+/* Tab content */
+.tab-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+/* Personal Info */
+.info-row {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.info-row div {
+  flex: 1;
+  min-width: 200px;
+}
+.info-row p {
+  margin: 5px 0;
+}
+.info-row span {
+  font-weight: 600;
+}
+
+/* Work Experience */
+.experience-item {
+  margin-bottom: 15px;
+}
+.experience-item h4 {
+  color: #f36f45;
+  margin: 0;
+  font-size: 16px;
+}
+.experience-item small {
+  color: #555;
+}
+.experience-item p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 5px;
+}
+
+/* Skills */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.skills span {
+  background: #2d3e95;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.add-btn {
+  color: #f36f45;
+  font-weight: 600;
+  cursor: pointer;
+  float: right;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div>
+    <strong>Jobify</strong>
+  </div>
+  <div>
+    <a href="#">Profile</a>
+    <a href="#">Search Jobs</a>
+    <a href="#">Jobs</a>
+    <a href="#">Admin</a>
+    <img class="profile-img" src="https://cdn-icons-png.flaticon.com/512/147/147144.png" alt="profile">
+  </div>
+</div>
+
+<div class="container">
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <img class="profile-img-large" src="https://cdn-icons-png.flaticon.com/512/4149/4149677.png" alt="Profile">
+    <div class="profile-name">John Anderson</div>
+    <div class="profile-role">Senior Software Engineer</div>
+    <a href="#" class="btn-orange">Edit Profile</a>
+    <a href="#" class="btn-outline">Download Resume</a>
+
+    <div style="margin-top:20px;">
+      <strong>Profile Completion</strong>
+      <div class="progress-container">
+        <div class="progress-bar"></div>
+      </div>
+      <div class="progress-labels">
+        <span>Personal Info</span>
+        <span>Experience</span>
+        <span>Education</span>
+        <span>Add Skills</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="content">
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="active" onclick="openTab(event,'personal')">Personal Info</button>
+      <button onclick="openTab(event,'experience')">Experience</button>
+      <button onclick="openTab(event,'education')">Education</button>
+      <button onclick="openTab(event,'skills')">Skills</button>
+      <button onclick="openTab(event,'resume')">Resume</button>
+    </div>
+
+    <!-- PERSONAL INFO TAB -->
+    <div id="personal" class="tab-content">
+      <h3>Personal Information <span style="float:right; color:#f36f45; cursor:pointer;">Edit</span></h3>
+      <div class="info-row">
+        <div>
+          <p>Full Name: <span>John Anderson</span></p>
+          <p>Phone: <span>+1 (555) 123-4567</span></p>
+          <p>Date of Birth: <span>January 15, 1990</span></p>
+        </div>
+        <div>
+          <p>Email: <span>john.anderson@email.com</span></p>
+          <p>Location: <span>San Francisco, CA</span></p>
+          <p>Gender: <span>Male</span></p>
+        </div>
+      </div>
+      <h4>Professional Summary</h4>
+      <p>Experienced software engineer with 8+ years in full-stack development. Specialized in React, Node.js, and cloud technologies. Passionate about building scalable applications and leading development teams.</p>
+    </div>
+
+    <!-- EXPERIENCE TAB -->
+    <div id="experience" class="tab-content" style="display:none;">
+      <h3>Work Experience <span class="add-btn">+ Add</span></h3>
+      <div class="experience-item">
+        <h4>Senior Software Engineer</h4>
+        <small>Tech Solutions Inc. | Jan 2020 - Present · 4 years</small>
+        <p>Leading a team of 5 developers in building enterprise web applications. Implemented microservices architecture and improved system performance by 40%.</p>
+      </div>
+      <div class="experience-item">
+        <h4>Software Engineer</h4>
+        <small>Digital Innovations Ltd. | Jun 2016 - Dec 2019 · 3.5 years</small>
+        <p>Developed and maintained multiple client-facing applications using React and Node.js. Collaborated with cross-functional teams to deliver high-quality solutions.</p>
+      </div>
+    </div>
+
+    <!-- EDUCATION TAB -->
+    <div id="education" class="tab-content" style="display:none;">
+      <h3>Education</h3>
+      <p>Bachelor of Science in Computer Science, University of California, 2010 - 2014</p>
+    </div>
+
+    <!-- SKILLS TAB -->
+    <div id="skills" class="tab-content" style="display:none;">
+      <h3>Skills <span class="add-btn">+ Add</span></h3>
+      <div class="skills">
+        <span>React</span>
+        <span>Node.js</span>
+        <span>JavaScript</span>
+        <span>TypeScript</span>
+        <span>Python</span>
+        <span>AWS</span>
+        <span>Docker</span>
+        <span>MongoDB</span>
+        <span>PostgreSQL</span>
+        <span>Git</span>
+      </div>
+    </div>
+
+    <!-- RESUME TAB -->
+    <div id="resume" class="tab-content" style="display:none;">
+      <h3>Resume</h3>
+      <p>Uploaded Resume: john_anderson_resume.pdf</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openTab(evt, tabName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tab-content");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+  tablinks = evt.currentTarget.parentNode.getElementsByTagName("button");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" active", "");
+  }
+  document.getElementById(tabName).style.display = "block";
+  evt.currentTarget.className += " active";
+}
+</script>
+
+</body>
+</html>

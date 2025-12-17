@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Job Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body{
+  background:#f5f7fb;
+  color:#333;
+}
+
+/* NAVBAR */
+header{
+  background:#fff;
+  border-bottom:1px solid #ddd;
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#2d7df6;
+}
+.nav ul{
+  display:flex;
+  list-style:none;
+  gap:20px;
+}
+.nav ul li{
+  cursor:pointer;
+  color:#555;
+}
+.nav button{
+  background:#2d7df6;
+  color:#fff;
+  border:none;
+  padding:8px 16px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(to right,#093f1bd6,#3a6073);
+  color:#fff;
+  padding:50px 20px;
+}
+.hero-content{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+.hero h1{
+  font-size:36px;
+  margin-bottom:10px;
+}
+.hero p{
+  opacity:0.9;
+  margin-bottom:20px;
+}
+.search-box{
+  background:#fff;
+  padding:10px;
+  border-radius:8px;
+  display:flex;
+  gap:10px;
+}
+.search-box input{
+  border:none;
+  outline:none;
+  padding:10px;
+  flex:1;
+}
+.search-box button{
+  background:#2d7df6;
+  color:#fff;
+  border:none;
+  padding:10px 16px;
+  border-radius:6px;
+}
+
+/* FEATURES */
+.features{
+  max-width:1200px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.feature{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+.feature i{
+  font-size:30px;
+  color:#2d7df6;
+  margin-bottom:10px;
+}
+.feature h4{
+  margin-bottom:5px;
+}
+
+/* DASHBOARD */
+.dashboard{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+.dashboard h2{
+  margin-bottom:15px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  color:#fff;
+  padding:20px;
+  border-radius:12px;
+}
+.blue{background:#3a6073}
+.orange{background:#f39c12;}
+.green{background:#27ae60;}
+.card h3{
+  font-size:30px;
+}
+
+/* JOB LIST */
+.jobs{
+  margin-top:30px;
+}
+.job{
+  background:#fff;
+  padding:15px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+.job-left{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+.avatar{
+  width:45px;
+  height:45px;
+  background:#3a7bd5;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+}
+.status{
+  font-size:14px;
+  color:#27ae60;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">JobAI</div>
+    <ul>
+      <li>Home</li>
+      <li>Jobs</li>
+      <li>Dashboard</li>
+      <li>Contact</li>
+    </ul>
+    <button>Login</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div>
+      <h1>Find Your Dream Job with AI Power</h1>
+      <p>Search smarter, get better recommendations instantly.</p>
+      <div class="search-box">
+        <input type="text" placeholder="Job title">
+        <input type="text" placeholder="Location">
+        <button>Search</button>
+      </div>
+    </div>
+    <img src="Jobimage.png" width="420",height="423">
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <i class="fa-solid fa-briefcase"></i>
+    <h4>Smart Job Matching</h4>
+    <p>AI finds best jobs</p>
+  </div>
+  <div class="feature">
+    <i class="fa-solid fa-file-lines"></i>
+    <h4>Resume Parsing</h4>
+    <p>Auto analyze resume</p>
+  </div>
+  <div class="feature">
+    <i class="fa-solid fa-shield-check"></i>
+    <h4>Skill Verification</h4>
+    <p>Verified skills</p>
+  </div>
+</section>
+
+  </div>
+</section>
+
+</body>
+</html>

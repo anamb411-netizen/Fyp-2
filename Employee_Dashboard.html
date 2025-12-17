@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Dashboard</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+}
+.topbar {
+    background-color: #064e53;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar h1 { margin: 0; font-size: 22px; }
+.main { padding: 20px; max-width: 900px; margin: 0 auto; }
+.profile-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+.profile-pic-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #0e845594;
+    overflow: hidden;
+    background-color: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #555;
+    font-size: 18px;
+    cursor: pointer;
+}
+.profile-pic-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.change-pic {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 0 0 50% 50%;
+    display: none;
+    font-size: 14px;
+}
+.profile-pic-container:hover .change-pic { display: block; }
+.profile-info { flex: 1; }
+.profile-info h2 { margin: 0; font-size: 24px; }
+.profile-info p { margin: 5px 0; color: #555; }
+.edit-btn {
+    padding: 8px 12px;
+    background-color: #136816;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.edit-btn:hover { background-color: #1b591e; }
+.completion-bar {
+    background-color: #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+.completion-bar-fill {
+    height: 15px;
+    width: 0%;
+    background-color: #0c560f;
+    text-align: center;
+    color: white;
+    line-height: 15px;
+    font-size: 12px;
+}
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 500px;
+    max-width: 90%;
+    position: relative;
+    max-height: 90%;
+    overflow-y: auto;
+}
+.modal-content h2 { margin-top: 0; }
+.modal-content label { display: block; margin: 10px 0 5px; }
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="file"],
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+.modal-content textarea { resize: vertical; }
+.modal-content button {
+    margin-top: 15px;
+    padding: 8px 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.modal-content button:hover { background-color: #45a049; }
+.close-modal { position: absolute; top: 10px; right: 15px; font-size: 20px; cursor: pointer; color: #555; }
+.error { color: red; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <h1>Employee Dashboard</h1>
+    <div>Welcome, <span id="userNameDisplay">User</span></div>
+</div>
+
+<div class="main">
+    <div class="profile-card">
+        <div class="profile-pic-container" onclick="document.getElementById('profilePicInput').click()" id="profilePicContainer">
+            <span id="profilePlaceholder">User</span>
+            <img id="profilePic" style="display:none;">
+            <div class="change-pic">Change</div>
+        </div>
+        <div class="profile-info">
+            <h2 id="userName">User</h2>
+            <p><strong>First Name:</strong> <span id="firstName">Not provided</span></p>
+            <p><strong>Last Name:</strong> <span id="lastName">Not provided</span></p>
+            <p><strong>Email:</strong> <span id="email">Not provided</span></p>
+            <p><strong>Position:</strong> <span id="position">Not provided</span></p>
+            <p><strong>Department:</strong> <span id="department">Not provided</span></p>
+            <p><strong>Degree:</strong> <span id="degree">Not provided</span></p>
+            <p><strong>Skills:</strong> <span id="skills">Not provided</span></p>
+            <p><strong>Experience:</strong> <span id="experience">Not provided</span></p>
+            <div class="completion-bar">
+                <div class="completion-bar-fill" id="profileCompletion">0%</div>
+            </div>
+        </div>
+        <button class="edit-btn" onclick="openModal()">Complete / Edit Profile</button>
+    </div>
+</div>
+
+<input type="file" id="profilePicInput" accept="image/*" style="display:none;" onchange="updateProfilePic(event)">
+
+<!-- Modal for editing -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2>Complete Your Profile</h2>
+        <label>Profile Picture</label>
+        <input type="file" id="profilePicModalInput" accept="image/*">
+
+        <label>First Name</label>
+        <input type="text" id="firstNameInput">
+        <span class="error" id="errorFirstName"></span>
+
+        <label>Last Name</label>
+        <input type="text" id="lastNameInput">
+        <span class="error" id="errorLastName"></span>
+
+        <label>Email</label>
+        <input type="email" id="emailInput">
+        <span class="error" id="errorEmail"></span>
+
+        <label>Position</label>
+        <input type="text" id="positionInput">
+        <span class="error" id="errorPosition"></span>
+
+        <label>Department</label>
+        <input type="text" id="departmentInput">
+        <span class="error" id="errorDepartment"></span>
+
+        <label>Degree</label>
+        <input type="text" id="degreeInput">
+        <span class="error" id="errorDegree"></span>
+
+        <label>Skills</label>
+        <input type="text" id="skillsInput">
+        <span class="error" id="errorSkills"></span>
+
+        <label>Experience</label>
+        <input type="text" id="experienceInput">
+        <span class="error" id="errorExperience"></span>
+
+        <button onclick="saveProfile()">Save</button>
+    </div>
+</div>
+
+<script>
+let user = {}; // dynamic data
+
+function renderProfile(){
+    const placeholder = document.getElementById("profilePlaceholder");
+    const profileImg = document.getElementById("profilePic");
+
+    // Show image if available, else show placeholder text
+    if(user.pic){
+        profileImg.src = user.pic;
+        profileImg.style.display = "block";
+        placeholder.style.display = "none";
+    } else {
+        profileImg.style.display = "none";
+        placeholder.style.display = "flex";
+    }
+
+    const fullName = ((user.firstName||"") + " " + (user.lastName||"")).trim() || "User";
+    document.getElementById("userName").innerText = fullName;
+    document.getElementById("userNameDisplay").innerText = fullName;
+
+    document.getElementById("firstName").innerText = user.firstName || "Not provided";
+    document.getElementById("lastName").innerText = user.lastName || "Not provided";
+    document.getElementById("email").innerText = user.email || "Not provided";
+    document.getElementById("position").innerText = user.position || "Not provided";
+    document.getElementById("department").innerText = user.department || "Not provided";
+    document.getElementById("degree").innerText = user.degree || "Not provided";
+    document.getElementById("skills").innerText = user.skills || "Not provided";
+    document.getElementById("experience").innerText = user.experience || "Not provided";
+
+    // Completion
+    let fields = ["firstName","lastName","email","position","department","degree","skills","experience"];
+    let filled = fields.filter(f=>user[f] && user[f].trim()!=="").length;
+    let percent = Math.round((filled/fields.length)*100);
+    let bar = document.getElementById("profileCompletion");
+    bar.style.width = percent + "%";
+    bar.innerText = percent + "%";
+}
+
+function updateProfilePic(event){
+    const file = event.target.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){ user.pic = e.target.result; renderProfile(); }
+        reader.readAsDataURL(file);
+    }
+}
+
+function openModal(){
+    const fields = ["firstName","lastName","email","position","department","degree","skills","experience"];
+    fields.forEach(f=> document.getElementById(f+"Input").value = user[f] || "");
+    document.getElementById("profilePicModalInput").value = "";
+    clearErrors();
+    document.getElementById("editModal").style.display = "flex";
+}
+
+function closeModal(){ document.getElementById("editModal").style.display = "none"; }
+function clearErrors(){
+    ["FirstName","LastName","Email","Position","Department","Degree","Skills","Experience"].forEach(e=> document.getElementById("error"+e).innerText="");
+}
+
+function saveProfile(){
+    clearErrors();
+    let valid = true;
+    const fields = ["firstName","lastName","email","position","department","degree","skills","experience"];
+    fields.forEach(f=>{
+        const val = document.getElementById(f+"Input").value.trim();
+        if(!val){ document.getElementById("error"+f.charAt(0).toUpperCase()+f.slice(1)).innerText="Required"; valid=false; }
+        else user[f]=val;
+    });
+    if(!valid) return;
+
+    const picFile = document.getElementById("profilePicModalInput").files[0];
+    if(picFile){ 
+        const reader = new FileReader();
+        reader.onload = function(e){ user.pic = e.target.result; renderProfile(); }
+        reader.readAsDataURL(picFile);
+    } else renderProfile();
+    closeModal();
+}
+
+renderProfile();
+</script>
+
+</body>
+</html>
